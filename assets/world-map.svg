@@ -1,0 +1,459 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 2400 950"
+     width="2400"
+     height="950">
+
+  <defs>
+    <!-- CIELO -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8bd8f5"/>
+      <stop offset="55%" stop-color="#b8eafa"/>
+      <stop offset="100%" stop-color="#e5f9ef"/>
+    </linearGradient>
+
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a7e58b"/>
+      <stop offset="100%" stop-color="#5fbd78"/>
+    </linearGradient>
+
+    <linearGradient id="pinkGrass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffd0df"/>
+      <stop offset="100%" stop-color="#ed91bd"/>
+    </linearGradient>
+
+    <linearGradient id="ice" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e6fbff"/>
+      <stop offset="100%" stop-color="#80d5ed"/>
+    </linearGradient>
+
+    <linearGradient id="ocean" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#65d4df"/>
+      <stop offset="100%" stop-color="#298fc2"/>
+    </linearGradient>
+
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff2a6"/>
+      <stop offset="100%" stop-color="#f6b947"/>
+    </linearGradient>
+
+    <linearGradient id="roofPink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffb4c9"/>
+      <stop offset="100%" stop-color="#e76f9e"/>
+    </linearGradient>
+
+    <linearGradient id="candyTree" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffb7d8"/>
+      <stop offset="100%" stop-color="#d66cb2"/>
+    </linearGradient>
+
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+
+    <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- NUBES -->
+    <g id="cloud">
+      <ellipse cx="0" cy="20" rx="65" ry="24" fill="#ffffff" opacity=".9"/>
+      <circle cx="-35" cy="5" r="27" fill="#ffffff"/>
+      <circle cx="0" cy="-8" r="37" fill="#ffffff"/>
+      <circle cx="37" cy="7" r="27" fill="#ffffff"/>
+      <ellipse cx="0" cy="22" rx="53" ry="15" fill="#dff6ff" opacity=".5"/>
+    </g>
+
+    <!-- ESTRELLA -->
+    <g id="sparkle">
+      <path d="M0 -13 L4 -4 L13 0 L4 4 L0 13 L-4 4 L-13 0 L-4 -4Z"
+            fill="#fff9c9"/>
+    </g>
+
+    <!-- ÁRBOL VERDE -->
+    <g id="tree">
+      <ellipse cx="0" cy="92" rx="48" ry="12" fill="#397f61" opacity=".2"/>
+      <path d="M-10 35 L-13 90 L13 90 L10 35Z" fill="#93603e"/>
+      <circle cx="-22" cy="26" r="34" fill="#68bd70"/>
+      <circle cx="19" cy="12" r="39" fill="#83d47d"/>
+      <circle cx="0" cy="-17" r="35" fill="#a3e78b"/>
+      <circle cx="-17" cy="4" r="8" fill="#c6f7a1" opacity=".7"/>
+      <circle cx="19" cy="-2" r="7" fill="#c6f7a1" opacity=".7"/>
+    </g>
+
+    <!-- ÁRBOL DE CARAMELO -->
+    <g id="candy-tree">
+      <ellipse cx="0" cy="90" rx="45" ry="10" fill="#a64d87" opacity=".2"/>
+      <path d="M-9 30 L-12 88 L12 88 L9 30Z" fill="#a96b54"/>
+      <circle cx="0" cy="-5" r="43" fill="url(#candyTree)"/>
+      <circle cx="-24" cy="13" r="22" fill="#ffcae2"/>
+      <circle cx="24" cy="13" r="22" fill="#f08fc1"/>
+      <path d="M-18 -15 Q0 -38 20 -16" fill="none"
+            stroke="#fff0f7" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="-12" cy="5" r="4" fill="#fff4fa"/>
+      <circle cx="17" cy="-9" r="5" fill="#fff4fa"/>
+    </g>
+
+    <!-- ÁRBOL DE NIEVE -->
+    <g id="ice-tree">
+      <path d="M-10 34 L-13 88 L13 88 L10 34Z" fill="#8cabc1"/>
+      <path d="M0 -45 L-42 20 L-18 15 L-37 48 L37 48 L18 15 L42 20Z"
+            fill="#9be6f4" stroke="#eaffff" stroke-width="6"
+            stroke-linejoin="round"/>
+      <path d="M0 -45 L0 48" stroke="#d9fbff" stroke-width="5" opacity=".7"/>
+    </g>
+
+    <!-- CASA DEL PUEBLO -->
+    <g id="house">
+      <ellipse cx="0" cy="115" rx="75" ry="15" fill="#3d8067" opacity=".22"/>
+      <rect x="-57" y="35" width="114" height="78" rx="12"
+            fill="#fff0ce" stroke="#d8a879" stroke-width="5"/>
+      <path d="M-72 40 L0 -25 L72 40Z"
+            fill="url(#roofPink)" stroke="#c85c8a" stroke-width="6"
+            stroke-linejoin="round"/>
+      <rect x="-18" y="66" width="36" height="47" rx="17"
+            fill="#9a684e"/>
+      <circle cx="10" cy="90" r="3" fill="#ffe7a0"/>
+      <rect x="-46" y="54" width="23" height="24" rx="7"
+            fill="#9fe2ee" stroke="#ffffff" stroke-width="4"/>
+      <rect x="23" y="54" width="23" height="24" rx="7"
+            fill="#9fe2ee" stroke="#ffffff" stroke-width="4"/>
+      <path d="M-34 55 V77 M-46 66 H-23 M35 55 V77 M23 66 H46"
+            stroke="#ffffff" stroke-width="3"/>
+      <path d="M-11 -15 Q0 -34 11 -15" fill="none"
+            stroke="#fff0f7" stroke-width="5"/>
+    </g>
+
+    <!-- SETA DE DULCE -->
+    <g id="lollipop">
+      <path d="M0 10 L0 92" stroke="#fff6e9" stroke-width="9"
+            stroke-linecap="round"/>
+      <circle cx="0" cy="0" r="36" fill="#ff8fba"/>
+      <circle cx="0" cy="0" r="28" fill="#fff4fa"/>
+      <path d="M-20 -18 Q0 -34 19 -14 Q34 2 12 18"
+            fill="none" stroke="#ff9dc6" stroke-width="10"
+            stroke-linecap="round"/>
+      <circle cx="-13" cy="-17" r="6" fill="#ffffff"/>
+    </g>
+
+    <!-- CRISTAL -->
+    <g id="crystal">
+      <path d="M0 -55 L32 -12 L21 48 L-20 48 L-33 -12Z"
+            fill="#a8efff" stroke="#e8ffff" stroke-width="5"/>
+      <path d="M0 -55 L0 48 L21 48 L32 -12Z"
+            fill="#70cde9"/>
+      <path d="M-33 -12 L0 -55 L32 -12Z" fill="#d9fbff"/>
+      <path d="M-20 48 L0 -55 L21 48" fill="none"
+            stroke="#ffffff" stroke-width="3" opacity=".6"/>
+    </g>
+
+    <!-- PALMERA -->
+    <g id="palm">
+      <path d="M0 10 Q-10 45 5 92" fill="none"
+            stroke="#9b6846" stroke-width="15" stroke-linecap="round"/>
+      <path d="M0 10 Q-48 -15 -65 10 Q-30 5 0 19Z" fill="#48bb82"/>
+      <path d="M0 10 Q-35 -45 -12 -60 Q-5 -22 9 10Z" fill="#64d998"/>
+      <path d="M0 10 Q15 -48 43 -50 Q27 -18 10 16Z" fill="#38a979"/>
+      <path d="M0 10 Q56 -15 67 15 Q30 7 4 20Z" fill="#75e3a1"/>
+      <path d="M0 10 Q30 34 17 56 Q9 32 -5 17Z" fill="#38a979"/>
+    </g>
+  </defs>
+
+  <!-- FONDO GENERAL -->
+  <rect width="2400" height="950" fill="url(#sky)"/>
+
+  <!-- NUBES -->
+  <use xlink:href="#cloud" transform="translate(180 135) scale(1.1)" opacity=".9"/>
+  <use xlink:href="#cloud" transform="translate(480 210) scale(.65)" opacity=".75"/>
+  <use xlink:href="#cloud" transform="translate(970 105) scale(1.05)" opacity=".8"/>
+  <use xlink:href="#cloud" transform="translate(1450 180) scale(.8)" opacity=".8"/>
+  <use xlink:href="#cloud" transform="translate(1900 100) scale(1.1)" opacity=".8"/>
+  <use xlink:href="#cloud" transform="translate(2240 210) scale(.7)" opacity=".8"/>
+
+  <!-- SOL -->
+  <circle cx="350" cy="115" r="66" fill="#fff1a8" opacity=".25"/>
+  <circle cx="350" cy="115" r="43" fill="#fff3b5"/>
+  <circle cx="338" cy="101" r="12" fill="#ffffff" opacity=".55"/>
+
+  <!-- MONTAÑAS LEJANAS -->
+  <path d="M0 440 L160 250 L320 430 L490 270 L690 460
+           L870 250 L1060 440 L1230 260 L1430 440
+           L1620 260 L1810 440 L2010 270 L2200 430 L2400 240
+           L2400 950 L0 950Z"
+        fill="#a5d9d5" opacity=".65"/>
+
+  <path d="M0 520 Q240 390 480 480 T950 450
+           T1450 470 T1950 440 T2400 470
+           L2400 950 L0 950Z"
+        fill="#8bc9a0"/>
+
+  <!-- MUNDO 1: PUEBLO FELINO -->
+  <g id="village">
+    <path d="M0 500 Q170 420 350 500 T720 485
+             L720 950 L0 950Z" fill="url(#grass)"/>
+
+    <!-- Colinas -->
+    <path d="M0 680 Q160 570 320 665 T700 640
+             L700 950 L0 950Z" fill="#83d47f"/>
+
+    <!-- Camino de tierra -->
+    <path d="M0 760 Q160 650 300 730
+             Q430 800 530 710
+             Q630 630 730 700"
+          fill="none" stroke="#d7a56d" stroke-width="100"
+          stroke-linecap="round" opacity=".85"/>
+    <path d="M0 750 Q160 640 300 720
+             Q430 790 530 700
+             Q630 620 730 690"
+          fill="none" stroke="#f3d19a" stroke-width="72"
+          stroke-linecap="round"/>
+
+    <!-- Casas -->
+    <use xlink:href="#house" transform="translate(130 520) scale(.95)"/>
+    <use xlink:href="#house" transform="translate(390 465) scale(1.2)"/>
+    <use xlink:href="#house" transform="translate(610 560) scale(.78)"/>
+
+    <!-- Árboles -->
+    <use xlink:href="#tree" transform="translate(40 570) scale(1.1)"/>
+    <use xlink:href="#tree" transform="translate(270 640) scale(.85)"/>
+    <use xlink:href="#tree" transform="translate(520 650) scale(1.05)"/>
+    <use xlink:href="#tree" transform="translate(690 510) scale(.9)"/>
+
+    <!-- Flores -->
+    <g fill="#fff1a9">
+      <circle cx="90" cy="815" r="8"/><circle cx="103" cy="803" r="8"/>
+      <circle cx="116" cy="815" r="8"/><circle cx="103" cy="827" r="8"/>
+      <circle cx="103" cy="815" r="5" fill="#ffbd61"/>
+    </g>
+    <g fill="#ffb9d4">
+      <circle cx="430" cy="840" r="8"/><circle cx="443" cy="828" r="8"/>
+      <circle cx="456" cy="840" r="8"/><circle cx="443" cy="852" r="8"/>
+      <circle cx="443" cy="840" r="5" fill="#ffdf88"/>
+    </g>
+    <g fill="#fff1a9">
+      <circle cx="650" cy="810" r="8"/><circle cx="663" cy="798" r="8"/>
+      <circle cx="676" cy="810" r="8"/><circle cx="663" cy="822" r="8"/>
+      <circle cx="663" cy="810" r="5" fill="#ffbd61"/>
+    </g>
+  </g>
+
+  <!-- TRANSICIÓN BOSQUE -->
+  <path d="M650 500 Q820 400 1010 500 T1300 480
+           L1300 950 L650 950Z"
+        fill="url(#pinkGrass)"/>
+
+  <!-- MUNDO 2: BOSQUE DE LOS DULCES -->
+  <g id="candy-forest">
+    <path d="M680 510 Q850 430 1030 510
+             T1370 490 L1370 950 L680 950Z"
+          fill="url(#pinkGrass)"/>
+
+    <!-- Colinas -->
+    <path d="M680 700 Q830 580 980 690
+             T1360 650 L1360 950 L680 950Z"
+          fill="#e98fc1"/>
+
+    <!-- Camino -->
+    <path d="M700 740 Q830 650 960 735
+             Q1080 815 1180 720
+             Q1280 625 1380 700"
+          fill="none" stroke="#d58db4" stroke-width="95"
+          stroke-linecap="round"/>
+    <path d="M700 730 Q830 640 960 725
+             Q1080 805 1180 710
+             Q1280 615 1380 690"
+          fill="none" stroke="#ffe1c4" stroke-width="67"
+          stroke-linecap="round"/>
+
+    <!-- Árboles de dulces -->
+    <use xlink:href="#candy-tree" transform="translate(740 570) scale(1.2)"/>
+    <use xlink:href="#candy-tree" transform="translate(1000 500) scale(1.4)"/>
+    <use xlink:href="#candy-tree" transform="translate(1260 580) scale(1.1)"/>
+    <use xlink:href="#candy-tree" transform="translate(880 750) scale(.8)"/>
+    <use xlink:href="#candy-tree" transform="translate(1160 790) scale(.9)"/>
+
+    <!-- Piruletas -->
+    <use xlink:href="#lollipop" transform="translate(820 425) scale(.8)"/>
+    <use xlink:href="#lollipop" transform="translate(1110 405) scale(1.05)"/>
+    <use xlink:href="#lollipop" transform="translate(1320 475) scale(.75)"/>
+
+    <!-- Montículos de chocolate -->
+    <path d="M690 860 Q750 790 810 860Z" fill="#a96c61"/>
+    <path d="M1270 890 Q1330 805 1390 890Z" fill="#a96c61"/>
+    <path d="M710 855 Q750 820 790 855" fill="none"
+          stroke="#f8c6b6" stroke-width="9"/>
+  </g>
+
+  <!-- TRANSICIÓN NIEVE -->
+  <path d="M1280 490 Q1460 410 1650 500 T2050 480
+           L2050 950 L1280 950Z"
+        fill="url(#ice)"/>
+
+  <!-- MONTAÑAS NEVADAS -->
+  <path d="M1230 500 L1400 205 L1580 500Z"
+        fill="#b9e8f3"/>
+  <path d="M1400 205 L1350 355 L1400 330 L1440 365Z"
+        fill="#f6ffff"/>
+  <path d="M1470 490 L1660 170 L1860 500Z"
+        fill="#9bd8ed"/>
+  <path d="M1660 170 L1600 375 L1660 345 L1710 380Z"
+        fill="#f7ffff"/>
+  <path d="M1800 500 L1970 270 L2140 500Z"
+        fill="#c5eff5"/>
+
+  <!-- MUNDO 3: REINO DE LOS COPITOS -->
+  <g id="ice-kingdom">
+    <path d="M1270 520 Q1450 420 1630 520
+             T2020 500 L2020 950 L1270 950Z"
+          fill="url(#ice)"/>
+
+    <path d="M1280 710 Q1450 610 1610 700
+             T2020 680 L2020 950 L1280 950Z"
+          fill="#a9e2f0"/>
+
+    <!-- Camino nevado -->
+    <path d="M1300 750 Q1450 650 1570 740
+             Q1700 825 1820 710
+             Q1920 625 2030 690"
+          fill="none" stroke="#72c7e2" stroke-width="100"
+          stroke-linecap="round"/>
+    <path d="M1300 740 Q1450 640 1570 730
+             Q1700 815 1820 700
+             Q1920 615 2030 680"
+          fill="none" stroke="#efffff" stroke-width="70"
+          stroke-linecap="round"/>
+
+    <!-- Castillo -->
+    <g transform="translate(1660 400)">
+      <ellipse cx="0" cy="215" rx="190" ry="22"
+               fill="#64b4d2" opacity=".25"/>
+
+      <rect x="-115" y="35" width="230" height="165" rx="15"
+            fill="#c4effa" stroke="#72c9e6" stroke-width="7"/>
+
+      <path d="M-145 50 L-145 -35 L-100 -80 L-55 -35 L-55 50Z"
+            fill="#91d8ee" stroke="#dfffff" stroke-width="6"/>
+      <path d="M55 50 L55 -35 L100 -80 L145 -35 L145 50Z"
+            fill="#91d8ee" stroke="#dfffff" stroke-width="6"/>
+
+      <path d="M-35 30 L-35 -65 L0 -120 L35 -65 L35 30Z"
+            fill="#7bc8e6" stroke="#e7ffff" stroke-width="7"/>
+
+      <path d="M-35 -65 L0 -120 L35 -65Z" fill="#ffffff"/>
+
+      <rect x="-32" y="110" width="64" height="90" rx="30"
+            fill="#5799c0"/>
+      <rect x="-87" y="75" width="35" height="48" rx="16"
+            fill="#ffffff"/>
+      <rect x="52" y="75" width="35" height="48" rx="16"
+            fill="#ffffff"/>
+
+      <path d="M-105 35 L-105 15 M105 35 L105 15"
+            stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+
+      <path d="M0 -122 V-175" stroke="#ffffff" stroke-width="7"/>
+      <path d="M0 -175 L45 -158 L0 -142Z" fill="#ff9fc5"/>
+    </g>
+
+    <!-- Pinos -->
+    <use xlink:href="#ice-tree" transform="translate(1390 630) scale(1.1)"/>
+    <use xlink:href="#ice-tree" transform="translate(1510 690) scale(.85)"/>
+    <use xlink:href="#ice-tree" transform="translate(1900 640) scale(1.15)"/>
+    <use xlink:href="#ice-tree" transform="translate(1990 540) scale(.85)"/>
+
+    <!-- Cristales -->
+    <use xlink:href="#crystal" transform="translate(1330 825) scale(.7)"/>
+    <use xlink:href="#crystal" transform="translate(1940 820) scale(.85)"/>
+    <use xlink:href="#crystal" transform="translate(1550 870) scale(.5)"/>
+
+    <!-- Copos -->
+    <use xlink:href="#sparkle" transform="translate(1430 280) scale(1.1)"/>
+    <use xlink:href="#sparkle" transform="translate(1850 330) scale(.8)"/>
+    <use xlink:href="#sparkle" transform="translate(1970 390) scale(.6)"/>
+    <use xlink:href="#sparkle" transform="translate(1510 180) scale(.7)"/>
+  </g>
+
+  <!-- MUNDO 4: ISLAS GATUNAS -->
+  <g id="cat-islands">
+    <rect x="1980" y="0" width="420" height="950" fill="url(#sky)"/>
+
+    <!-- Mar -->
+    <path d="M1950 470 Q2100 410 2250 470
+             T2550 460 L2550 950 L1950 950Z"
+          fill="url(#ocean)"/>
+
+    <!-- Ondas -->
+    <path d="M2000 600 Q2050 575 2100 600
+             T2200 600 T2300 600 T2400 600"
+          fill="none" stroke="#b7f8f2" stroke-width="9"
+          stroke-linecap="round" opacity=".8"/>
+    <path d="M2050 760 Q2100 735 2150 760
+             T2250 760 T2350 760"
+          fill="none" stroke="#b7f8f2" stroke-width="7"
+          stroke-linecap="round" opacity=".7"/>
+    <path d="M2110 870 Q2160 845 2210 870
+             T2310 870 T2410 870"
+          fill="none" stroke="#b7f8f2" stroke-width="8"
+          stroke-linecap="round" opacity=".6"/>
+
+    <!-- Islas -->
+    <path d="M1980 510 Q2070 410 2160 490
+             Q2220 540 2190 590
+             Q2100 650 1990 580Z"
+          fill="#8bdc91"/>
+    <path d="M2160 390 Q2250 290 2340 380
+             Q2410 450 2370 510
+             Q2260 570 2160 480Z"
+          fill="#a8e99a"/>
+    <path d="M2010 720 Q2110 640 2200 710
+             Q2250 770 2200 815
+             Q2100 860 2020 800Z"
+          fill="#83d98b"/>
+
+    <!-- Arena de las islas -->
+    <path d="M1990 560 Q2090 470 2180 540"
+          fill="none" stroke="#fff0c1" stroke-width="16"
+          stroke-linecap="round" opacity=".8"/>
+
+    <!-- Palmeras -->
+    <use xlink:href="#palm" transform="translate(2090 480) scale(.95)"/>
+    <use xlink:href="#palm" transform="translate(2290 380) scale(1.15)"/>
+    <use xlink:href="#palm" transform="translate(2110 725) scale(.75)"/>
+
+    <!-- Rocas -->
+    <path d="M1960 620 Q1980 570 2020 620 L2010 670 L1950 670Z"
+          fill="#b6c5d1"/>
+    <path d="M2330 610 Q2360 555 2400 615 L2390 675 L2320 675Z"
+          fill="#9db8ca"/>
+
+    <!-- Nubes y detalles -->
+    <use xlink:href="#cloud" transform="translate(2240 170) scale(.85)"/>
+    <use xlink:href="#sparkle" transform="translate(2160 250) scale(.8)"/>
+    <use xlink:href="#sparkle" transform="translate(2370 230) scale(.7)"/>
+  </g>
+
+  <!-- DETALLES DEL PAISAJE -->
+  <g opacity=".8">
+    <use xlink:href="#sparkle" transform="translate(180 340) scale(.55)"/>
+    <use xlink:href="#sparkle" transform="translate(570 280) scale(.45)"/>
+    <use xlink:href="#sparkle" transform="translate(890 330) scale(.6)"/>
+    <use xlink:href="#sparkle" transform="translate(1170 280) scale(.5)"/>
+    <use xlink:href="#sparkle" transform="translate(1740 270) scale(.55)"/>
+  </g>
+
+  <!-- BORDE INFERIOR DECORATIVO -->
+  <path d="M0 910 Q300 875 600 910
+           T1200 910 T1800 910 T2400 910
+           L2400 950 L0 950Z"
+        fill="#ffffff" opacity=".12"/>
+
+</svg>

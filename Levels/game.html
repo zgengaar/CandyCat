@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CandyCat - ¡A jugar!</title>
+  <link rel="stylesheet" href="../css/game.css">
+</head>
+<body>
+
+<header class="game-header">
+  <a class="back-button" href="../index.html">← Mapa</a>
+  <div class="logo">🐱 CandyCat</div>
+  <div class="level-label" id="levelLabel">Nivel 1</div>
+</header>
+
+<main class="game-container">
+  <section class="level-info">
+    <p class="eyebrow">¡A combinar gatitos!</p>
+    <h1>¡Consigue puntos!</h1>
+    <p class="description">Combina 3 o más gatitos iguales para conseguir puntos.</p>
+  </section>
+
+  <section class="stats">
+    <div class="stat-card">
+      <span>⭐ Puntuación</span>
+      <strong id="score">0</strong>
+    </div>
+    <div class="stat-card">
+      <span>🎯 Objetivo</span>
+      <strong id="goal">300</strong>
+    </div>
+    <div class="stat-card">
+      <span>👣 Movimientos</span>
+      <strong id="moves">25</strong>
+    </div>
+  </section>
+
+  <div class="progress-area">
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <section class="board-wrapper">
+    <div id="board" class="board"></div>
+  </section>
+
+  <p class="game-tip">💡 Intercambia dos gatitos vecinos para formar combinaciones.</p>
+</main>
+
+<div class="screen-overlay" id="resultOverlay">
+  <div class="result-card">
+    <div class="result-icon" id="resultIcon">🐾</div>
+    <h2 id="resultTitle">¡Nivel completado!</h2>
+    <p id="resultMessage">¡Has conseguido superar el nivel!</p>
+    <div class="result-score" id="resultScore">0 puntos</div>
+    <button id="resultButton">Continuar</button>
+    <button class="secondary-button" id="mapButton">Volver al mapa</button>
+  </div>
+</div>
+
+<script src="../js/game.js"></script>
+</body>
+</html>

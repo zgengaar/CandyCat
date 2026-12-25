@@ -1,0 +1,538 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'Fredoka', sans-serif;
+  background: #fff3f8;
+  color: #75445f;
+}
+
+.game-header {
+  height: 75px;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6%;
+  box-shadow: 0 3px 15px #e9cbdc;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 700;
+  color: #ed82ad;
+}
+
+.back-button {
+  text-decoration: none;
+  color: #b65d8a;
+  background: #fff0f6;
+  padding: 10px 17px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.level-label {
+  background: #ffdeec;
+  color: #bd5486;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.game-container {
+  width: min(100% - 30px, 520px);
+  margin: 30px auto;
+}
+
+.level-info {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  color: #ed82ad;
+  font-size: 17px;
+}
+
+.level-info h1 {
+  font-size: 34px;
+  margin: 5px 0;
+}
+
+.description {
+  color: #a9879b;
+  font-size: 15px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 13px 5px;
+  text-align: center;
+  box-shadow: 0 3px 10px #ecd9e3;
+}
+
+.stat-card span {
+  display: block;
+  font-size: 13px;
+  color: #a9879b;
+  margin-bottom: 5px;
+}
+
+.stat-card strong {
+  font-size: 23px;
+  color: #d86f9f;
+}
+
+.progress-area {
+  margin: 15px 0 20px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 13px;
+  background: #f0dce6;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff9ec5, #ed6fa8);
+  border-radius: 20px;
+  transition: width 0.25s ease;
+}
+
+.board-wrapper {
+  background: white;
+  padding: 10px;
+  border-radius: 22px;
+  box-shadow: 0 7px 22px #e8cbd9;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+  width: 100%;
+  aspect-ratio: 1;
+  background: #fce8f1;
+  padding: 5px;
+  border-radius: 15px;
+}
+
+.tile {
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 10px;
+  background: #fff4f8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2px;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  position: relative;
+  transition: background 0.15s;
+}
+
+.tile:hover:not(:disabled) {
+  background: #ffe2ef;
+}
+
+.tile:disabled {
+  cursor: default;
+}
+
+.cat-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 1px #b77a9233);
+}
+
+/* ==================================
+   ANIMACIÓN DE SELECCIÓN
+================================== */
+
+.tile.selected {
+  outline: 3px solid #ed6fa8;
+  z-index: 5;
+  animation: cat-selected 0.55s ease-in-out infinite alternate;
+}
+
+@keyframes cat-selected {
+  from {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 0 4px #ff8fbd;
+  }
+
+  to {
+    transform: translateY(-9px) scale(1.13);
+    box-shadow: 0 0 18px 7px #ff8fbd;
+  }
+}
+
+/* ==================================
+   ANIMACIÓN DE INTERCAMBIO
+================================== */
+
+.tile.tile-swapping {
+  z-index: 5;
+  animation: cat-swap 0.45s ease-in-out both;
+}
+
+@keyframes cat-swap {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+
+  35% {
+    transform: scale(1.3) rotate(-12deg);
+  }
+
+  70% {
+    transform: scale(0.8) rotate(12deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* ==================================
+   ANIMACIÓN DE COMBINACIÓN
+================================== */
+
+.tile.matched {
+  z-index: 6;
+  pointer-events: none;
+  animation: cat-pop 0.55s ease-in forwards;
+}
+
+@keyframes cat-pop {
+  0% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+    filter: brightness(1);
+  }
+
+  35% {
+    transform: scale(1.4) rotate(15deg);
+    opacity: 1;
+    filter: brightness(1.5);
+  }
+
+  65% {
+    transform: scale(0.8) rotate(-15deg);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(0) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+/* ==================================
+   ANIMACIÓN DE CAÍDA
+================================== */
+
+.tile.cat-falling {
+  animation: cat-fall 0.5s cubic-bezier(.2, .8, .3, 1) both;
+}
+
+@keyframes cat-fall {
+  0% {
+    transform: translateY(-55px) scale(0.7);
+    opacity: 0;
+  }
+
+  65% {
+    transform: translateY(8px) scale(1.12);
+    opacity: 1;
+  }
+
+  85% {
+    transform: translateY(-4px) scale(0.95);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* ==================================
+   MENSAJES DEL JUEGO
+================================== */
+
+.game-tip {
+  text-align: center;
+  color: #a9879b;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+.screen-overlay {
+  position: fixed;
+  inset: 0;
+  background: #57334f99;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.screen-overlay.show {
+  display: flex;
+}
+
+.result-card {
+  background: white;
+  width: min(100%, 370px);
+  border-radius: 25px;
+  padding: 30px 22px;
+  text-align: center;
+  box-shadow: 0 10px 35px #59334b55;
+}
+
+.result-icon {
+  font-size: 65px;
+  margin-bottom: 10px;
+}
+
+.result-card h2 {
+  color: #d86f9f;
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+
+.result-card p {
+  color: #98758a;
+  margin-bottom: 15px;
+}
+
+.result-score {
+  font-size: 22px;
+  font-weight: 700;
+  color: #d86f9f;
+  margin-bottom: 20px;
+}
+
+.result-card button {
+  width: 100%;
+  border: 0;
+  border-radius: 20px;
+  padding: 13px;
+  background: #ed82ad;
+  color: white;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.result-card .secondary-button {
+  background: #fff0f6;
+  color: #bd5486;
+}
+
+/* ==================================
+   RESPONSIVE
+================================== */
+
+@media (max-width: 420px) {
+  .game-header {
+    padding: 0 12px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .back-button,
+  .level-label {
+    font-size: 13px;
+    padding: 9px 11px;
+  }
+
+  .level-info h1 {
+    font-size: 29px;
+  }
+
+  .board {
+    gap: 3px;
+    padding: 4px;
+  }
+
+  .tile {
+    border-radius: 7px;
+    padding: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile.selected,
+  .tile.tile-swapping,
+  .tile.matched,
+  .tile.cat-falling {
+    animation: none !important;
+  }
+
+  /* Movimiento inválido: rechazo */
+  .tile.invalid-move {
+    animation: cat-reject 0.4s ease-in-out both !important;
+    z-index: 5;
+  }
+
+  @keyframes cat-reject {
+    0% {
+      transform: translateX(0) scale(1);
+      background: #fff4f8;
+    }
+
+    20% {
+      transform: translateX(-7px) rotate(-6deg);
+      background: #ffdce9;
+    }
+
+    40% {
+      transform: translateX(7px) rotate(6deg);
+    }
+
+    60% {
+      transform: translateX(-5px) rotate(-4deg);
+    }
+
+    80% {
+      transform: translateX(4px) rotate(3deg);
+    }
+
+    100% {
+      transform: translateX(0) rotate(0);
+      background: #fff4f8;
+    }
+  }
+  /* Animaciones más suaves para CandyCat */
+
+  .tile {
+    transition:
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.35s ease,
+      box-shadow 0.35s ease;
+  }
+
+  /* Intercambio de gatitos */
+  .tile.tile-swapping {
+    animation: cat-swap 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes cat-swap {
+    0% {
+      transform: scale(1);
+    }
+
+    45% {
+      transform: scale(1.09);
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* Combinación */
+  .tile.matched {
+    animation: cat-match 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes cat-match {
+    0% {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    50% {
+      transform: scale(1.15);
+      opacity: 0.85;
+    }
+
+    100% {
+      transform: scale(0.65);
+      opacity: 0;
+    }
+  }
+
+  /* Caída de gatitos */
+  .tile.cat-falling {
+    animation: cat-fall 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @keyframes cat-fall {
+    0% {
+      transform: translateY(-22px);
+      opacity: 0.65;
+    }
+
+    70% {
+      transform: translateY(3px);
+    }
+
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* Movimiento inválido */
+  .tile.invalid-move {
+    animation: cat-reject 0.65s ease-in-out both !important;
+  }
+
+  @keyframes cat-reject {
+    0% {
+      transform: translateX(0);
+    }
+
+    25% {
+      transform: translateX(-4px);
+    }
+
+    50% {
+      transform: translateX(4px);
+    }
+
+    75% {
+      transform: translateX(-2px);
+    }
+
+    100% {
+      transform: translateX(0);
+    }
+  }
+}

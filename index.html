@@ -1,33 +1,143 @@
-<!doctype html>
-<html class="no-js" lang="">
 
+<!DOCTYPE html>
+<html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title></title>
-  <link rel="stylesheet" href="css/style.css">
-  <meta name="description" content="">
-
-  <meta property="og:title" content="">
-  <meta property="og:type" content="">
-  <meta property="og:url" content="">
-  <meta property="og:image" content="">
-  <meta property="og:image:alt" content="">
-
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.png">
-
-  <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#fafafa">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f7">
+  <title>CandyCat - Mapa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/map.css">
 </head>
 
 <body>
 
-  <!-- Add your site or application content here -->
-  <p>Hello world! This is HTML5 Boilerplate.</p>
-  <script src="js/app.js"></script>
+<header class="topbar">
+  <a class="brand" href="index.html">
+    <span class="brand-icon">🐱</span>
+    <span>Candy<span>Cat</span></span>
+  </a>
 
+  <div class="player-stats">
+    <div class="stat heart-stat">
+      <span>❤️</span>
+      <strong>5</strong>
+    </div>
+
+    <div class="stat coin-stat">
+      <span>🪙</span>
+      <strong>250</strong>
+    </div>
+
+    <div class="player-avatar">
+      🐈
+    </div>
+  </div>
+</header>
+
+<main class="main-content">
+
+  <section class="map-heading">
+    <div>
+      <p class="eyebrow">TU AVENTURA COMIENZA AQUÍ</p>
+      <h1>Un mundo lleno de <span>gatitos</span></h1>
+      <p class="subtitle">¡Completa niveles, consigue estrellas y descubre nuevos mundos!</p>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-top">
+        <span>Tu progreso</span>
+        <strong id="progress-text">0 / 20</strong>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <p id="progress-message">¡Tu aventura está por comenzar!</p>
+    </div>
+  </section>
+
+  <section class="map-section">
+
+    <div class="map-toolbar">
+      <div class="map-hint">
+        <span>👆</span>
+        Desliza para explorar los mundos
+      </div>
+
+      <div class="map-controls">
+        <button id="previous-world" aria-label="Mundo anterior">‹</button>
+        <span id="world-indicator">Mundo 1 de 4</span>
+        <button id="next-world" aria-label="Mundo siguiente">›</button>
+      </div>
+    </div>
+
+    <div class="map-viewport" id="map-viewport">
+
+      <div class="map-world" id="map-world">
+
+        <img
+          class="map-art"
+          src="assets/world-map.png"
+          alt="Paisaje de los cuatro mundos de CandyCat"
+          draggable="false"
+        >
+
+        <div class="world-label label-village">
+          <span class="world-number">MUNDO 01</span>
+          <strong>🏡 Pueblo Felino</strong>
+          <small>Donde todo comienza</small>
+        </div>
+
+        <div class="world-label label-candy">
+          <span class="world-number">MUNDO 02</span>
+          <strong>🍬 Bosque de los Dulces</strong>
+          <small>Un bosque muy delicioso</small>
+        </div>
+
+        <div class="world-label label-ice">
+          <span class="world-number">MUNDO 03</span>
+          <strong>❄️ Reino de los Copitos</strong>
+          <small>Una aventura congelada</small>
+        </div>
+
+        <div class="world-label label-islands">
+          <span class="world-number">MUNDO 04</span>
+          <strong>🏝️ Islas Gatunas</strong>
+          <small>El paraíso de los michis</small>
+        </div>
+
+        <svg id="level-path" class="level-path"
+             viewBox="0 0 2400 950"
+             preserveAspectRatio="none"
+             aria-hidden="true">
+          <path id="path-shadow"></path>
+          <path id="path-line"></path>
+          <path id="path-dashes"></path>
+        </svg>
+
+        <div id="levels-container" class="levels-container"></div>
+
+        <div class="map-decoration decoration-cloud">☁️</div>
+        <div class="map-decoration decoration-butterfly">🦋</div>
+        <div class="map-decoration decoration-paw">🐾</div>
+
+      </div>
+    </div>
+
+    <div class="map-legend">
+      <div><span class="legend-dot completed"></span> Completado</div>
+      <div><span class="legend-dot current"></span> Nivel actual</div>
+      <div><span class="legend-dot locked"></span> Bloqueado</div>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="js/map.js"></script>
 </body>
-
 </html>

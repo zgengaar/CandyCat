@@ -1,0 +1,79 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 240">
+  <defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#fff9e9"/>
+      <stop offset="100%" stop-color="#eadfc9"/>
+    </linearGradient>
+    <linearGradient id="scarf" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a1f3d8"/>
+      <stop offset="100%" stop-color="#42bd9b"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="110" cy="224" rx="57" ry="8" fill="#5b8e80" opacity=".2" filter="url(#shadow)"/>
+
+  <!-- Cola -->
+  <path d="M151 174 C194 169 194 211 169 211 C153 211 159 194 174 198"
+        fill="none" stroke="#eadfc9" stroke-width="19" stroke-linecap="round"/>
+  <path d="M151 174 C194 169 194 211 169 211 C153 211 159 194 174 198"
+        fill="none" stroke="#fff9e9" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- Cuerpo -->
+  <ellipse cx="110" cy="170" rx="53" ry="53" fill="url(#fur)"/>
+  <ellipse cx="110" cy="185" rx="31" ry="29" fill="#fffdf5"/>
+
+  <!-- Patitas -->
+  <ellipse cx="78" cy="207" rx="23" ry="13" fill="#fff8e9"/>
+  <ellipse cx="142" cy="207" rx="23" ry="13" fill="#fff8e9"/>
+
+  <!-- Cabeza -->
+  <path d="M55 91 L48 31 Q48 19 60 28 L91 54
+           Q110 46 130 54 L160 28 Q173 19 173 34
+           L166 94 Z"
+        fill="url(#fur)"/>
+
+  <!-- Interior de orejas -->
+  <path d="M60 48 L82 67 L59 79 Z" fill="#f4b5ad"/>
+  <path d="M160 47 L138 67 L161 79 Z" fill="#f4b5ad"/>
+
+  <!-- Mancha caramel -->
+  <path d="M136 64 Q163 57 168 85 Q170 107 148 119
+           Q130 124 125 102 Q122 78 136 64Z"
+        fill="#b8794e"/>
+
+  <!-- Cara -->
+  <ellipse cx="110" cy="111" rx="65" ry="61" fill="url(#fur)"/>
+
+  <!-- Ojos -->
+  <ellipse cx="86" cy="108" rx="10" ry="14" fill="#278e83"/>
+  <ellipse cx="137" cy="108" rx="10" ry="14" fill="#278e83"/>
+  <ellipse cx="89" cy="103" rx="3.5" ry="5" fill="white"/>
+  <ellipse cx="140" cy="103" rx="3.5" ry="5" fill="white"/>
+
+  <!-- Mejillas -->
+  <ellipse cx="68" cy="129" rx="11" ry="6" fill="#f4b5ad" opacity=".65"/>
+  <ellipse cx="153" cy="129" rx="11" ry="6" fill="#f4b5ad" opacity=".65"/>
+
+  <!-- Nariz y boca -->
+  <path d="M104 128 Q110 122 116 128 Q110 137 104 128Z" fill="#dc8d91"/>
+  <path d="M110 136 Q103 145 97 139 M110 136 Q117 145 123 139"
+        fill="none" stroke="#8c7166" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Bufanda -->
+  <path d="M64 158 Q110 178 157 158 L151 179
+           Q110 199 69 179Z" fill="url(#scarf)"/>
+  <path d="M137 176 L155 187 L143 218 L126 210Z" fill="#55cbaa"/>
+
+  <!-- Estrella -->
+  <path d="M144 184 L148 193 L158 194 L151 201
+           L153 211 L144 206 L135 211 L137 201
+           L130 194 L140 193Z"
+        fill="#ffdc75" stroke="#d9a943" stroke-width="1.5"/>
+
+  <!-- Detalles -->
+  <path d="M70 82 Q77 76 85 81" fill="none" stroke="#fff" stroke-width="4" opacity=".6"/>
+</svg>
