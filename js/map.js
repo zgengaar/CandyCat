@@ -206,7 +206,7 @@ function createLevelModal() {
       if (selectedLevel === null) return;
 
       window.location.href =
-        `levels/game.html?level=${selectedLevel}`;
+        `Levels/game.html?level=${selectedLevel}`;
     });
 
   levelModal.addEventListener("click", (event) => {
@@ -284,7 +284,7 @@ function createNode(level, position) {
   node.style.top = `${y}px`;
 
   node.href = unlocked
-    ? `levels/game.html?level=${level}`
+    ? `Levels/game.html?level=${level}`
     : "#";
 
   node.setAttribute(
